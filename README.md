@@ -7,9 +7,6 @@
   <a href="mailto:ayushishahi14072004@gmail.com"><img src="assets/btn-email.svg" height="40" alt="Email" /></a>&nbsp;
   <a href="https://github.com/ayushi-shahi?tab=repositories"><img src="assets/btn-repos.svg" height="40" alt="Repositories" /></a>
 </p>
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=ayushi-shahi&style=flat-square&color=2b5fb3&label=views" alt="Profile views" />
-</p>
 
 ### `$ whoami`
 
