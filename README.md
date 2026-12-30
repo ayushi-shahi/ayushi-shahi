@@ -16,10 +16,6 @@ I like the parts of software nobody sees: the search index that has to stay in s
 ### Featured builds
 
 <p align="center">
-  <img src="assets/talent-pool.svg" width="49%" alt="Talent Pool: plain-English candidate search with LLM parsing and hybrid BM25 + vector retrieval. 3,600+ profiles indexed, 2,800+ tests, 20 tenant-isolated APIs." />
-  <img src="assets/coding-sandbox.svg" width="49%" alt="Coding Sandbox: VS Code and terminal inside live AI interviews on per-candidate EKS pods. 22 s p50 startup, 32/32 end-to-end runs." />
-</p>
-<p align="center">
   <img src="assets/billing.svg" width="49%" alt="Billing Engine: credits, subscriptions and top-ups across Stripe and Razorpay, with signature-verified, idempotent webhooks and multi-currency pricing." />
   <img src="assets/orchestrator.svg" width="49%" alt="AI Orchestrator: routes each request across 18 integrated tools, knowledge-graph RAG and memory, then streams the answer; token metering and 255 automated tests." />
 </p>
