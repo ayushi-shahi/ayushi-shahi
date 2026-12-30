@@ -2,7 +2,7 @@
 import collections, datetime, html, json, os, sys, urllib.request
 
 USER = os.environ.get("PROFILE_USER", "ayushi-shahi")
-QUERY = "query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"
+QUERY = "query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel weekday}}}}}}"
 
 
 def fetch_stats():
@@ -18,7 +18,8 @@ def fetch_stats():
             by_day[datetime.date.fromisoformat(d["date"]).strftime("%A")] += d["contributionCount"]
     weeks = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]]
     days = [(datetime.date.fromisoformat(d["date"]), d["contributionCount"]) for w in cal["weeks"] for d in w["contributionDays"]]
-    return {"total": cal["totalContributions"], "day": by_day.most_common(1)[0][0], "weeks": weeks[-26:], "all_weeks": weeks, "days": days}
+    grid = [[(datetime.date.fromisoformat(d["date"]), d["contributionCount"], d["contributionLevel"], d["weekday"]) for d in w["contributionDays"]] for w in cal["weeks"]]
+    return {"grid": grid, "total": cal["totalContributions"], "day": by_day.most_common(1)[0][0], "weeks": weeks[-26:], "all_weeks": weeks, "days": days}
 
 
 SANS = "'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif"
@@ -195,6 +196,36 @@ def activity(stats):
     return frame(W, H, "".join(b), extra)
 
 
+
+def heatmap(stats):
+    W, H = 840, 202
+    grid = stats["grid"]
+    lv = {"NONE": "#161b22", "FIRST_QUARTILE": "#1b3a66", "SECOND_QUARTILE": "#2b5fb3", "THIRD_QUARTILE": "#4c8dff", "FOURTH_QUARTILE": "#9cc2ff"}
+    cell, gap = 11, 3
+    step = cell + gap
+    x0 = (W - len(grid) * step + gap + 30) / 2
+    y0 = 66
+    b = [f'<text class="s" x="28" y="34" font-size="13" fill="{INK}" font-weight="600">{stats["total"]:,} contributions in the last year</text>']
+    for name, row in (("Mon", 1), ("Wed", 3), ("Fri", 5)):
+        b.append(f'<text class="m" x="{x0-8:.0f}" y="{y0+row*step+9}" font-size="10" fill="{DIM}" text-anchor="end">{name}</text>')
+    last = None
+    for i, week in enumerate(grid):
+        m = week[0][0].month
+        if m != last and week[0][0].day <= 7 and i < len(grid) - 2:
+            b.append(f'<text class="m" x="{x0+i*step:.0f}" y="{y0-8}" font-size="10" fill="{DIM}">{week[0][0].strftime("%b")}</text>')
+        last = m
+        g = [f'<g class="up" style="animation-delay:{i*.018:.2f}s">']
+        for d, c, level, wd in week:
+            g.append(f'<rect x="{x0+i*step:.1f}" y="{y0+wd*step}" width="{cell}" height="{cell}" rx="2.5" fill="{lv.get(level, lv["NONE"])}"><title>{c} on {d:%d %b %Y}</title></rect>')
+        b.append("".join(g) + "</g>")
+    lx = W - 28 - 5 * step - 70
+    b.append(f'<text class="m" x="{lx:.0f}" y="{y0+7*step+16}" font-size="10" fill="{DIM}">Less</text>')
+    for k, col in enumerate(lv.values()):
+        b.append(f'<rect x="{lx+30+k*step:.0f}" y="{y0+7*step+7}" width="{cell}" height="{cell}" rx="2.5" fill="{col}"/>')
+    b.append(f'<text class="m" x="{lx+34+5*step:.0f}" y="{y0+7*step+16}" font-size="10" fill="{DIM}">More</text>')
+    return frame(W, H, "".join(b))
+
+
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "dist/bento.svg"
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
@@ -203,3 +234,5 @@ if __name__ == "__main__":
         f.write(bento(stats))
     with open(os.path.join(os.path.dirname(out) or ".", "activity.svg"), "w", encoding="utf-8") as f:
         f.write(activity(stats))
+    with open(os.path.join(os.path.dirname(out) or ".", "heatmap.svg"), "w", encoding="utf-8") as f:
+        f.write(heatmap(stats))

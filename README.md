@@ -43,7 +43,7 @@ I like the parts of software nobody sees: the search index that has to stay in s
   <img src="https://raw.githubusercontent.com/ayushi-shahi/ayushi-shahi/output/activity.svg" width="100%" alt="Contributions over the past year: weekly pulse, longest streak, best day and most active weekday. Rebuilt daily." />
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ayushi-shahi/ayushi-shahi/output/snake.svg" width="100%" alt="A snake eating the contribution grid" />
+  <img src="https://raw.githubusercontent.com/ayushi-shahi/ayushi-shahi/output/heatmap.svg" width="100%" alt="Contribution calendar for the last year, rebuilt daily." />
 </p>
 
 ### How I work
