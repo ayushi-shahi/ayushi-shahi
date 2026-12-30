@@ -3,11 +3,12 @@
 </p>
 
 <p align="center">
-  <a href="https://linkedin.com/in/ayushi-shahi-2907b0297">LinkedIn</a> ·
-  <a href="mailto:ayushishahi14072004@gmail.com">Email</a> ·
-  <a href="https://github.com/ayushi-shahi?tab=repositories">Repositories</a>
-  <br />
-  <img src="https://komarev.com/ghpvc/?username=ayushi-shahi&style=flat-square&color=4c8dff&label=profile+views" alt="Profile views" />
+  <a href="https://linkedin.com/in/ayushi-shahi-2907b0297"><img src="assets/btn-linkedin.svg" height="40" alt="LinkedIn" /></a>&nbsp;
+  <a href="mailto:ayushishahi14072004@gmail.com"><img src="assets/btn-email.svg" height="40" alt="Email" /></a>&nbsp;
+  <a href="https://github.com/ayushi-shahi?tab=repositories"><img src="assets/btn-repos.svg" height="40" alt="Repositories" /></a>
+</p>
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=ayushi-shahi&style=flat-square&color=2b5fb3&label=views" alt="Profile views" />
 </p>
 
 ### `$ whoami`

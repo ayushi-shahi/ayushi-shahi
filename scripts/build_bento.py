@@ -218,12 +218,28 @@ def heatmap(stats):
         for d, c, level, wd in week:
             g.append(f'<rect x="{x0+i*step:.1f}" y="{y0+wd*step}" width="{cell}" height="{cell}" rx="2.5" fill="{lv.get(level, lv["NONE"])}"><title>{c} on {d:%d %b %Y}</title></rect>')
         b.append("".join(g) + "</g>")
-    lx = W - 28 - 5 * step - 70
+    gw, gh_ = len(grid) * step, 7 * step
+    b.append(f'<defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#9cc2ff" stop-opacity="0"/><stop offset=".5" stop-color="#9cc2ff" stop-opacity=".22"/><stop offset="1" stop-color="#9cc2ff" stop-opacity="0"/></linearGradient>'
+             f'<clipPath id="gc"><rect x="{x0-2:.1f}" y="{y0-2}" width="{gw+2}" height="{gh_+2}"/></clipPath></defs>'
+             f'<g clip-path="url(#gc)"><rect class="sweep" x="{x0-70:.1f}" y="{y0-2}" width="70" height="{gh_+2}" fill="url(#sw)"/></g>')
+    days = [d for w in grid for d in w]
+    top = sorted((d for d in days if d[1]), key=lambda d: -d[1])[:6]
+    for k, (d, c, level, wd) in enumerate(top):
+        i = next(n for n, w in enumerate(grid) if any(x[0] == d for x in w))
+        b.append(f'<rect class="tw" style="animation-delay:{k*.7:.1f}s" x="{x0+i*step-1.5:.1f}" y="{y0+wd*step-1.5}" width="{cell+3}" height="{cell+3}" rx="3.5" fill="none" stroke="#e6edf3" stroke-width="1.2" opacity="0"/>')
+    d, c, level, wd = grid[-1][-1]
+    tx = x0 + (len(grid) - 1) * step
+    b.append(f'<rect class="today" x="{tx-2:.1f}" y="{y0+wd*step-2}" width="{cell+4}" height="{cell+4}" rx="4" fill="none" stroke="#3ecf8e" stroke-width="1.6"/>'
+             f'<text class="m" x="{tx+cell/2:.1f}" y="{y0+7*step+16}" font-size="10" fill="#3ecf8e" text-anchor="middle">today</text>')
+    lx = x0
     b.append(f'<text class="m" x="{lx:.0f}" y="{y0+7*step+16}" font-size="10" fill="{DIM}">Less</text>')
     for k, col in enumerate(lv.values()):
         b.append(f'<rect x="{lx+30+k*step:.0f}" y="{y0+7*step+7}" width="{cell}" height="{cell}" rx="2.5" fill="{col}"/>')
     b.append(f'<text class="m" x="{lx+34+5*step:.0f}" y="{y0+7*step+16}" font-size="10" fill="{DIM}">More</text>')
-    return frame(W, H, "".join(b))
+    extra = (f"@keyframes sweep{{from{{transform:translateX(0)}}to{{transform:translateX({gw+70}px)}}}} .sweep{{animation:sweep 6s linear infinite}}"
+             " @keyframes tw{0%,100%{opacity:0}15%{opacity:.9}40%{opacity:0}} .tw{animation:tw 4.2s ease-in-out infinite}"
+             " @keyframes today{50%{opacity:.25}} .today{animation:today 1.6s ease-in-out infinite}")
+    return frame(W, H, "".join(b), extra)
 
 
 if __name__ == "__main__":
