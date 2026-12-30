@@ -48,9 +48,6 @@ def frame(w, h, body, extra=""):
             + f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="16" fill="{BG}" stroke="{LINE}"/>' + body + "</svg>")
 
 
-DEGREE = (datetime.date(2023, 8, 1), datetime.date(2027, 6, 30))
-
-
 def icon(kind, cx, cy, col):
     if kind == "search":
         return f'<circle cx="{cx-1.5}" cy="{cy-1.5}" r="4.5" fill="none" stroke="{col}" stroke-width="1.8"/><line x1="{cx+2}" y1="{cy+2}" x2="{cx+5.5}" y2="{cy+5.5}" stroke="{col}" stroke-width="2" stroke-linecap="round"/>'
@@ -105,17 +102,11 @@ def bento(stats, today=None):
     for i, (t, col, _) in enumerate(BUILD):
         op = "" if i == 0 else ' opacity="0"'
         b.append(f'<text class="s cyc" x="{x+26:.0f}" y="{y+230:.0f}" font-size="22" font-weight="800" fill="{col}"{op} style="animation-delay:{i*2.5}s">{e(t)}<tspan class="blink" fill="{col}"> \u258d</tspan></text>')
-    # education with live progress
+    # education
     x, y, w, h = tile(2, 0, 2, 1, delay=.1)
-    s0, s1 = DEGREE
-    frac = min(1, max(0, (today - s0).days / (s1 - s0).days))
-    label = "graduated \u2713" if frac >= 1 else f"{frac*100:.0f}% complete"
     b.append(f'<text class="m" x="{x+18:.0f}" y="{y+30:.0f}" font-size="11.5" fill="{DIM}">education</text>'
-             f'<text class="m" x="{x+w-18:.0f}" y="{y+30:.0f}" font-size="11.5" fill="#9cc2ff" text-anchor="end">{label}</text>'
-             f'<text class="s" x="{x+18:.0f}" y="{y+64:.0f}" font-size="21" font-weight="700" fill="{INK}">B.Tech in Computer Science</text>'
-             f'<text class="s" x="{x+18:.0f}" y="{y+86:.0f}" font-size="13.5" fill="{MUTE}">JSS Academy of Technical Education, Noida \u00b7 \u201927</text>'
-             f'<rect x="{x+18:.0f}" y="{y+101:.0f}" width="{w-36:.0f}" height="5" rx="2.5" fill="#1e2630"/>'
-             f'<rect class="bar" x="{x+18:.0f}" y="{y+101:.0f}" width="{(w-36)*frac:.0f}" height="5" rx="2.5" fill="url(#pg)"/>')
+             f'<text class="s" x="{x+18:.0f}" y="{y+70:.0f}" font-size="21" font-weight="700" fill="{INK}">B.Tech in Computer Science</text>'
+             f'<text class="s" x="{x+18:.0f}" y="{y+94:.0f}" font-size="14" fill="{MUTE}">class of 2027</text>')
     # what I build with icons
     x, y, w, h = tile(2, 1, 2, 1, delay=.2)
     b.append(f'<text class="m" x="{x+18:.0f}" y="{y+30:.0f}" font-size="11.5" fill="{DIM}">what I build</text>')

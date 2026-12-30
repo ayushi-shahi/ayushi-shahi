@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ayushi-shahi/ayushi-shahi/output/bento.svg" width="100%" alt="Hello, I'm Ayushi Shahi — software engineer building search engines, AI orchestration and cloud systems. Based in Noida, India. B.Tech CS at JSS Noida, class of 2027." />
+  <img src="https://raw.githubusercontent.com/ayushi-shahi/ayushi-shahi/output/bento.svg" width="100%" alt="Hello, I'm Ayushi Shahi — software engineer building search engines, AI orchestration and cloud systems. B.Tech in Computer Science, class of 2027." />
 </p>
 
 <p align="center">
