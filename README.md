@@ -12,7 +12,7 @@
 
 ### `$ whoami`
 
-I like the parts of software nobody sees: the search index that has to stay in sync, the payment webhook that arrives twice, the pod that has to be ready before the user notices. That's where I spend my time: search, AI agents, payments and the cloud infrastructure underneath them.
+I like the parts of software nobody sees: the search index that has to stay in sync, the payment webhook that arrives twice, the pod that has to be ready before the user notices. That's where I spend my time: search engines, AI orchestration, payment systems and the cloud infrastructure underneath them.
 
 
 ### Featured builds
